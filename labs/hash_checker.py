@@ -28,6 +28,8 @@ def sha256_regular_file(path: Path) -> str:
         st = os.fstat(fd)
         if not stat.S_ISREG(st.st_mode):
             raise ValueError(f"Path is not a regular file: {path}")
+        if l_st.st_ino and st.st_ino and (l_st.st_dev, l_st.st_ino) != (st.st_dev, st.st_ino):
+            raise ValueError(f"File swapped during open (TOCTOU): {path}")
         if st.st_size > MAX_FILE_BYTES:
             raise ValueError(f"File exceeds size cap ({MAX_FILE_BYTES:,} B)")
         h = hashlib.sha256()
@@ -61,7 +63,8 @@ def main(argv: list[str] | None = None) -> int:
     target = Path(args[0])
     try:
         if len(args) == 1:
-            print(f"{sha256_regular_file(target)}  {target.name}")
+            safe_name = re.sub(r"[\x00-\x1f\x7f-\x9f]", "", target.name)
+            print(f"{sha256_regular_file(target)}  {safe_name}")
             return 0
         ok = verify_sha256(target, args[1])
         print("MATCH: file integrity verified." if ok else "MISMATCH: file content differs from expected hash!")
