@@ -1,0 +1,40 @@
+# Never commit secrets, keys, passwords, or real personal/campus data!
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.ppk
+*.kdbx
+id_rsa*
+id_ed25519*
+passwords*
+credentials*
+
+# Python & IDE caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.vscode/
+.idea/
+
+# Local captures, VM files & large binaries
+*.pcap
+*.pcapng
+*.ova
+*.vdi
+*.vmdk
+*.iso
+*.ab
+*.crypt14
+*.crypt15
+msgstore*
+DCIM/
+WhatsApp/
+
+.DS_Store
+Thumbs.db
